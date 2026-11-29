@@ -1,0 +1,25 @@
+
+
+title: Linux Compromise Indicators - SSH Brute Force, UID 0 User Creation and Shadow File Access
+status: experimental
+description: Detects suspicious activity including SSH brute force attempts, creation of a root-level user (UID 0), and access to the shadow file via sudo.
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_ssh:
+        message|contains|all:
+            - 'sshd'
+            - 'Failed password'
+    selection_uid0:
+        message|contains|all:
+            - 'new user'
+            - 'UID=0'
+    selection_shadow:
+        message|contains:
+            - '/etc/shadow'
+    condition: selection_ssh or selection_uid0 or selection_shadow
+falsepositives:
+    - Legitimate administrative tasks (for UID 0 and Shadow access)
+    - Legitimate SSH testing (for Failed password)
+level: high
