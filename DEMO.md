@@ -78,11 +78,11 @@ The local Semgrep scan completed successfully with 290 rules executed and zero f
 <img width="558" height="139" alt="image" src="https://github.com/user-attachments/assets/fd1f9b3c-13ff-4ee3-a3f1-68b0b8448f03" />
 
 - CSV output and detection rule
-  <img width="558" height="222" alt="image" src="https://github.com/user-attachments/assets/561914a2-2f85-4d55-8ed3-0b2b935875f6" />
+<img width="558" height="222" alt="image" src="https://github.com/user-attachments/assets/561914a2-2f85-4d55-8ed3-0b2b935875f6" />
 <img width="540" height="461" alt="image" src="https://github.com/user-attachments/assets/4bc2afe6-2f8b-475b-ab94-8e31dbdc1832" />
 
 - Unit test results
-  <img width="541" height="130" alt="image" src="https://github.com/user-attachments/assets/009363a0-1ee1-4cff-b1e3-6a3c7676695c" />
+<img width="541" height="130" alt="image" src="https://github.com/user-attachments/assets/009363a0-1ee1-4cff-b1e3-6a3c7676695c" />
 
 - Semgrep security scan
 <img width="528" height="505" alt="image" src="https://github.com/user-attachments/assets/d02ee3a9-c93a-4e9b-8630-ce188a606f84" />
