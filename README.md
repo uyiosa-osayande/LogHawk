@@ -1,45 +1,126 @@
-# &lt;LogHawk&gt;
 
-An AI-powered security log triage tool. It reads security log entries and uses a
-coding language model (Qwen Coder, or any OpenAI-compatible model) to classify
-each entry as **BENIGN**, **SUSPICIOUS**, or **MALICIOUS**, with a severity
-(1&ndash;5) and a one-sentence reason. It processes whole log files in batch and
-can generate a detection rule from what it finds.
+# LogHawk
 
+LogHawk is an AI-powered security log triage command-line tool that helps identify potentially suspicious and malicious activity in security logs. It uses an OpenAI-compatible language model to classify log entries, assign severity levels, explain findings, and generate detection rules.
 
-## What it does
-- Classifies each log entry (BENIGN / SUSPICIOUS / MALICIOUS) with a 1&ndash;5 severity and a reason.
-- Returns validated JSON, and processes a whole log file in batch.
-- Generates a detection rule (for example a Sigma rule) from the suspicious and malicious findings.
-- Treats log text as untrusted input and uses a hardened prompt to resist prompt injection.
+## Features
+
+- Classifies log entries as BENIGN, SUSPICIOUS, MALICIOUS, or UNKNOWN.
+- Assigns severity levels and provides explanations.
+- Processes multiple log entries using parallel requests.
+- Exports classification results in CSV and JSON formats.
+- Generates Sigma, iptables, or regex detection rules.
+- Uses hardened prompts to reduce prompt injection risks.
+- Supports offline unit testing and automated security scanning.
 
 ## Requirements
-- Python 3.9 or newer
-- The `openai` package (`pip install openai`)
-- Access to an OpenAI-compatible model endpoint (a vLLM server, the class Qwen Coder server, etc.)
 
-## Setup
-Install the one dependency:
+- Python 3.12 (used for automated testing)
+- Dependencies listed in requirements.txt
+- Access to an OpenAI-compatible model endpoint
+- A valid API key
 
-```
-pip install openai
+## Installation
+
+Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
 ```
 
-Set your model endpoint and key as environment variables (never hard-code them):
+## Configuration
 
+Set your model server URL:
+
+```bash
+export QWEN_BASE_URL="https://your-server/v1"
 ```
-export QWEN_BASE_URL="http://your-server:8000/v1"
-export QWEN_API_KEY="your-api-key"
+
+Enter your API key securely:
+
+```bash
+read -s QWEN_API_KEY
+export QWEN_API_KEY
 ```
+
+Never hard-code or commit your API key to GitHub.
 
 ## Usage
-Open the notebook and run the cells top to bottom, or import the functions into
-your own script. Point `LOG_FILE` at a log file (`.txt` or `.csv`) of log lines,
-and the tool will assess them and save the results.
 
-## Security notes
-- The API key is read at runtime (`getpass`) or from an environment variable; it is never stored in the notebook.
-- Log data is treated as untrusted; the tool uses a hardened prompt to resist instructions hidden in the input.
+View the available command-line options:
+
+```bash
+python logtriage.py --help
+```
+
+Run LogHawk against a security log file:
+
+```bash
+python logtriage.py --input ssh_auth_log.txt --output results.csv --json results.json --rule sigma --rule-out rule.txt
+```
+
+Provide your own log file or use an authorized sample dataset.
+
+## Output Files
+
+| File | Description |
+|---|---|
+| results.csv | Classification results in CSV format |
+| results.json | Structured classification results |
+| rule.txt | Generated detection rule |
+
+## Sample Results
+
+During testing, LogHawk assessed 200 SSH authentication log entries.
+
+| Classification | Count | Percentage |
+|---|---:|---:|
+| BENIGN | 119 | 59.5% |
+| SUSPICIOUS | 74 | 37% |
+| MALICIOUS | 7 | 3.5% |
+| Total | 200 | 100% |
+
+These results represent AI-generated classifications and require human review.
+
+## Unit Testing
+
+Run the offline unit tests:
+
+```bash
+python -m pytest
+```
+
+The tests use a fake model through dependency injection, so no API key or model server is required.
+
+## Security Analysis
+
+Run Semgrep to scan the Python source code:
+
+```bash
+semgrep scan --config auto logtriage.py
+```
+
+The local security scan completed successfully with 290 rules and zero findings.
+
+## Continuous Integration
+
+GitHub Actions automatically runs unit tests and Semgrep security scans when changes are pushed to the main branch or a pull request is opened.
+
+## Security Considerations
+
+- API credentials are retrieved from environment variables.
+- Log entries are treated as untrusted input.
+- Hardened prompts help reduce prompt injection risks.
+- Invalid model responses are handled through error-handling mechanisms.
+- Sensitive log data should not be submitted to unauthorized model endpoints.
+- AI-generated classifications and detection rules should be reviewed before operational use.
+
+## Project Development
+
+LogHawk was developed as part of IS2083 Advanced Scripting at the University of Texas at San Antonio.
+
+The project progressed from notebook-based AI log analysis to a standalone command-line tool with automated testing, static security analysis, and continuous integration.
 
 ## License
-MIT &mdash; see the `LICENSE` file.
+
+MIT License — see the LICENSE file for details.
