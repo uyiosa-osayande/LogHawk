@@ -33,7 +33,7 @@ pip install -r requirements.txt
 Set your model server URL:
 
 ```bash
-export QWEN_BASE_URL="https://your-server/v1"
+export QWEN_BASE_URL="https://your-server/v1" 
 ```
 
 Enter your API key securely:
